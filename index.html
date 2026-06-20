@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>COCOLA | Unleash the Fizz</title>
+  
+  <!-- Tailwind CSS via CDN with customized config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Premium Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&amp;family=Sora:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  
+  <!-- Tailwind Configuration matching DESIGN.md -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#ffb4aa",
+            "on-surface-variant": "#e9bcb6",
+            "primary-container": "#e30613",
+            "inverse-on-surface": "#313030",
+            "surface-container": "#201f1f",
+            "outline-variant": "#5e3f3b",
+            "on-tertiary-fixed-variant": "#930014",
+            "surface-dim": "#131313",
+            "primary-fixed": "#ffdad5",
+            "on-secondary-fixed-variant": "#920703",
+            "on-primary": "#690003",
+            "tertiary-fixed": "#ffdad7",
+            "surface-container-high": "#2a2a2a",
+            "secondary-fixed": "#ffdad4",
+            "on-surface": "#e5e2e1",
+            "secondary-fixed-dim": "#ffb4a8",
+            "surface-variant": "#353534",
+            "background": "#131313",
+            "tertiary-container": "#d62f34",
+            "inverse-surface": "#e5e2e1",
+            "on-background": "#e5e2e1",
+            "primary-fixed-dim": "#ffb4aa",
+            "error": "#ffb4ab",
+            "primary": "#ffb4aa",
+            "secondary": "#ffb4a8",
+            "on-tertiary": "#68000b",
+            "on-error-container": "#ffdad6",
+            "surface-container-lowest": "#0e0e0e",
+            "outline": "#af8782",
+            "on-error": "#690005",
+            "on-primary-fixed-variant": "#930007",
+            "on-tertiary-fixed": "#410004",
+            "tertiary": "#ffb3ae",
+            "on-secondary": "#690000",
+            "on-secondary-fixed": "#410000",
+            "on-primary-container": "#fff5f3",
+            "surface-bright": "#3a3939",
+            "tertiary-fixed-dim": "#ffb3ae",
+            "on-secondary-container": "#ff9a8a",
+            "surface-container-highest": "#353534",
+            "surface-container-low": "#1c1b1b",
+            "on-tertiary-container": "#fff5f4",
+            "surface": "#131313",
+            "secondary-container": "#920703",
+            "error-container": "#93000a",
+            "inverse-primary": "#c0000c",
+            "on-primary-fixed": "#410001"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "24px",
+            "safe-area": "32px",
+            "container-padding": "24px",
+            "base": "8px",
+            "section-gap": "120px"
+          },
+          "fontFamily": {
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Sora"],
+            "label-bold": ["Plus Jakarta Sans"],
+            "display-md": ["Sora"],
+            "display-lg": ["Sora"],
+            "headline-lg-mobile": ["Sora"],
+            "body-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+            "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+            "display-md": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+            "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+            "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <style>
+    body {
+      background-color: #0A0A0A;
+      color: #E5E2E1;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .crimson-glow {
+      box-shadow: 0 0 30px rgba(227, 6, 19, 0.4);
+    }
+
+    .hero-gradient {
+      background: radial-gradient(circle at 50% 50%, rgba(227, 6, 19, 0.15) 0%, transparent 70%);
+    }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scroll-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .product-hover img {
+      transition: transform 0.5s ease;
+    }
+    .product-hover:hover img {
+      transform: scale(1.1) rotate(-5deg);
+    }
+  </style>
+</head>
+<body class="font-body-md">
+
+  <!-- LOADING OVERLAY -->
+  <div id="loader" class="loader-overlay">
+    <div class="loader-content">
+      <!-- Custom SVG Coca-Cola Bottle Cap Loader -->
+      <div class="bottle-cap-loader">
+        <svg viewBox="0 0 100 100" class="spinner-svg">
+          <circle cx="50" cy="50" r="42" stroke="rgba(227, 6, 19, 0.2)" stroke-width="6" fill="none"></circle>
+          <circle cx="50" cy="50" r="42" stroke="#E30613" stroke-width="6" fill="none" stroke-dasharray="260" stroke-dashoffset="200" class="spinner-path"></circle>
+        </svg>
+        <span class="cap-core"></span>
+      </div>
+      <h2 class="loader-title text-white">Preloading the Refreshment</h2>
+      <div class="progress-bar-container">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <p id="progress-text" class="progress-text">0% Loaded</p>
+    </div>
+  </div>
+
+  <!-- TopNavBar -->
+  <nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter py-4 max-w-full mx-auto bg-background/80 dark:bg-background/80 backdrop-blur-xl border-b border-white/10">
+    <div class="font-display-md text-display-md font-extrabold text-primary-container dark:text-primary-container tracking-tighter logo"><span class="coke-script">COKE</span></div>
+    <div class="hidden md:flex gap-10">
+      <a class="font-body-md text-body-md uppercase tracking-wider text-on-surface/70 hover:text-on-surface transition-colors" href="#hero">Home</a>
+      <a class="font-body-md text-body-md uppercase tracking-wider text-on-surface/70 hover:text-on-surface transition-colors" href="#scroll-section">Experience</a>
+      <a class="font-body-md text-body-md uppercase tracking-wider text-on-surface/70 hover:text-on-surface transition-colors" href="#story">Story</a>
+      <a class="font-body-md text-body-md uppercase tracking-wider text-on-surface/70 hover:text-on-surface transition-colors" href="#ingredients">Ingredients</a>
+      <a class="font-body-md text-body-md uppercase tracking-wider text-on-surface/70 hover:text-on-surface transition-colors" href="#products">Products</a>
+    </div>
+    <button class="bg-primary-container text-white px-8 py-3 rounded-full font-label-bold uppercase tracking-widest scale-100 active:scale-95 transition-all crimson-glow">Buy Now</button>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="hero" class="relative min-h-screen flex items-center pt-24 overflow-hidden">
+    <div class="absolute inset-0 hero-gradient -z-10"></div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter px-gutter w-full max-w-7xl mx-auto">
+      <div class="lg:col-span-6 flex flex-col justify-center order-2 lg:order-1">
+        <h1 class="font-display-lg text-[64px] md:text-display-lg leading-[1.1] mb-6">UNLEASH THE <span class="text-primary-container">FIZZ</span></h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mb-10">Experience the explosive refreshment of Coke. A premium blend of heritage and high-energy taste designed for the modern lifestyle.</p>
+        <div class="flex flex-wrap gap-6">
+          <a href="#products" class="bg-primary-container text-white px-10 py-5 rounded-full font-label-bold text-lg uppercase tracking-widest crimson-glow transition-all hover:scale-105 active:scale-95 flex items-center justify-center text-center">Shop Now</a>
+          <a href="#scroll-section" class="glass-card text-white px-10 py-5 rounded-full font-label-bold text-lg uppercase tracking-widest border border-white/20 transition-all hover:bg-white/10 flex items-center justify-center text-center">Explore Experience</a>
+        </div>
+      </div>
+      <div class="lg:col-span-6 flex items-center justify-center relative order-1 lg:order-2">
+        <div class="relative w-full max-w-md md:max-w-xl">
+          <img class="w-full h-auto drop-shadow-2xl z-10 relative" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnznUosK3MftLyxFuSBLl7mU2jIcLEqFBE8A-_fgavIn6q9qmLCWwXi8FC766YxDWqLDeho9KQl3yGbUbksJc6xCGm1KCNDNYXn-ePMDYvm6Q9ShYHuFZE19by630mX7h73XUPjFrEFUqO5nQe1tWnpcD-o_mCtgZWMSGcHsHYdpQEmWrxt5-7U6f6OXIBJK7UPbQpvw9lqIZHjk8l0NFyGZzqOvStO77s1OK904WcDZcylwEEZvC7MWbkzO6hT1kM65c7gqnHkeE">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTERACTIVE SCROLL ANIMATION CONTAINER -->
+  <section id="scroll-section" class="scroll-animation-wrapper">
+    <div class="canvas-sticky-container">
+      <canvas id="coke-canvas"></canvas>
+      <div class="canvas-glow"></div>
+      
+      <!-- Narrative overlays integrated into the layout -->
+      <div class="narratives-container">
+        <div class="narrative-card glass-card p-10 rounded-[32px] absolute top-1/2 right-[10%] -translate-y-1/2 translate-x-[50px] w-[420px] max-w-[85%] opacity-0 pointer-events-none transition-all duration-700" id="narrative-1">
+          <span class="text-primary-container font-label-bold uppercase tracking-[0.2em] mb-4 block">Step 01</span>
+          <h3 class="font-headline-lg text-headline-lg mb-4 text-white">The First Crack</h3>
+          <p class="text-on-surface-variant font-body-md">Uncap the legendary taste. The pop of gas, the fizz of anticipation. The journey of cold refreshment begins right here.</p>
+        </div>
+        <div class="narrative-card glass-card p-10 rounded-[32px] absolute top-1/2 left-[10%] -translate-y-1/2 -translate-x-[50px] w-[420px] max-w-[85%] opacity-0 pointer-events-none transition-all duration-700" id="narrative-2">
+          <span class="text-primary-container font-label-bold uppercase tracking-[0.2em] mb-4 block">Step 02</span>
+          <h3 class="font-headline-lg text-headline-lg mb-4 text-white">Bubbling Carbonation</h3>
+          <p class="text-on-surface-variant font-body-md">Vibrant micro-bubbles dance upwards, carrying the classic caramel and spice notes. It is a visual prelude to pure satisfaction.</p>
+        </div>
+        <div class="narrative-card glass-card p-10 rounded-[32px] absolute top-1/2 right-[10%] -translate-y-1/2 translate-x-[50px] w-[420px] max-w-[85%] opacity-0 pointer-events-none transition-all duration-700" id="narrative-3">
+          <span class="text-primary-container font-label-bold uppercase tracking-[0.2em] mb-4 block">Step 03</span>
+          <h3 class="font-headline-lg text-headline-lg mb-4 text-white">Served Ice Cold</h3>
+          <p class="text-on-surface-variant font-body-md">Condensation builds on the contours. Every frame captured at the perfect 3°C temperature, engineered for optimal crispness.</p>
+        </div>
+        <div class="narrative-card glass-card p-10 rounded-[32px] absolute top-1/2 left-[10%] -translate-y-1/2 -translate-x-[50px] w-[420px] max-w-[85%] opacity-0 pointer-events-none transition-all duration-700" id="narrative-4">
+          <span class="text-primary-container font-label-bold uppercase tracking-[0.2em] mb-4 block">Step 04</span>
+          <h3 class="font-headline-lg text-headline-lg mb-4 text-white">Open Happiness</h3>
+          <p class="text-on-surface-variant font-body-md">One sip connects millions across generations. Real magic, classic flavor, and an unmistakable refreshing finish.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section class="py-section-gap px-gutter scroll-reveal" id="story">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+      <div class="relative aspect-square">
+        <div class="absolute inset-0 glass-card rounded-[40px] -rotate-3"></div>
+        <div class="absolute inset-0 overflow-hidden rounded-[40px]">
+          <img class="w-full h-full object-cover" data-alt="A vintage yet modern close-up of dark carbonated liquid with golden amber highlights and micro-bubbles, capturing a sense of deep refreshment and history. High contrast lighting with red glow on the edges." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIgmghne-6QJSpVE121JrKEDuHw3HMn1Z04Oldp4rFMgucMgBknAp-hBr1gUHvwh4AvKYZiRqkKfN0933XaURYODT7zJYp9oofaIzc6jR8SuCZ0F5JTFbDUPPcrPXXrzV3JBq_1kUUJoivnQu7vV9qgTbjiX_9FhGK_Idi_l5gUTadEL5fPmSBlglXqRkf6uE4cpp6Bdu05edT5QvrNNC2FaSTpLT6GbgygmuU8rnMvHJ_RqheFUvnJchuhRo6NltzSeahvKdqUn8">
+        </div>
+      </div>
+      <div>
+        <span class="text-primary-container font-label-bold uppercase tracking-[0.3em] mb-4 block">Our Heritage</span>
+        <h2 class="font-display-md text-display-md mb-8">The Coke Heritage</h2>
+        <div class="space-y-6 text-on-surface-variant font-body-lg">
+          <p>Born from the desire to create a beverage that captures the electric energy of the modern city, Coke blends century-old secrets with cutting-edge carbonation technology.</p>
+          <p>Every sip is a journey through bold, complex flavors that have been refined over decades. We don't just make drinks; we bottle the spirit of audacity and the premium thrill of discovery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ingredients Section -->
+  <section class="py-section-gap px-gutter bg-surface-container-lowest" id="ingredients">
+    <div class="max-w-7xl mx-auto text-center mb-20 scroll-reveal">
+      <h2 class="font-display-md text-display-md">Pure Intensity. Pure Ingredients.</h2>
+      <p class="text-on-surface-variant font-body-lg mt-4 max-w-2xl mx-auto">Crafted with precision, our formula uses only high-grade components to deliver that signature Coke kick.</p>
+    </div>
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-base">
+      <!-- Ingredient 1 -->
+      <div class="glass-card p-12 rounded-[32px] text-center group hover:border-primary-container/50 transition-all scroll-reveal">
+        <div class="w-20 h-20 bg-primary-container/10 rounded-full flex items-center justify-center mx-auto mb-8 group-hover:bg-primary-container transition-colors">
+          <span class="material-symbols-outlined text-4xl text-primary-container group-hover:text-white" data-icon="bolt">bolt</span>
+        </div>
+        <h3 class="font-headline-lg text-headline-lg mb-4">Natural Caffeine</h3>
+        <p class="text-on-surface-variant">Extracted from premium green tea leaves for a clean, sustained energy lift without the crash.</p>
+      </div>
+      <!-- Ingredient 2 -->
+      <div class="glass-card p-12 rounded-[32px] text-center group hover:border-primary-container/50 transition-all scroll-reveal" style="transition-delay: 100ms;">
+        <div class="w-20 h-20 bg-primary-container/10 rounded-full flex items-center justify-center mx-auto mb-8 group-hover:bg-primary-container transition-colors">
+          <span class="material-symbols-outlined text-4xl text-primary-container group-hover:text-white" data-icon="water_drop">water_drop</span>
+        </div>
+        <h3 class="font-headline-lg text-headline-lg mb-4">Sparkling Water</h3>
+        <p class="text-on-surface-variant">Triple-filtered mountain spring water, carbonated to perfection for a sharp, crisp texture.</p>
+      </div>
+      <!-- Ingredient 3 -->
+      <div class="glass-card p-12 rounded-[32px] text-center group hover:border-primary-container/50 transition-all scroll-reveal" style="transition-delay: 200ms;">
+        <div class="w-20 h-20 bg-primary-container/10 rounded-full flex items-center justify-center mx-auto mb-8 group-hover:bg-primary-container transition-colors">
+          <span class="material-symbols-outlined text-4xl text-primary-container group-hover:text-white" data-icon="auto_awesome">auto_awesome</span>
+        </div>
+        <h3 class="font-headline-lg text-headline-lg mb-4">Bold Flavors</h3>
+        <p class="text-on-surface-variant">A proprietary blend of 14 natural botanicals creating a depth of flavor that is uniquely Coke.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Discovery -->
+  <section class="py-section-gap px-gutter" id="products">
+    <div class="max-w-7xl mx-auto mb-20 scroll-reveal">
+      <h2 class="font-display-md text-display-md">Pick Your Poison</h2>
+    </div>
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter">
+      <!-- Variant 1 -->
+      <div class="product-hover relative group scroll-reveal">
+        <div class="bg-surface-container-high rounded-[40px] p-8 pb-0 overflow-hidden flex flex-col h-full border border-white/5 group-hover:border-primary-container/30 transition-all">
+          <div class="mb-8">
+            <span class="px-4 py-1 rounded-full bg-primary-container/20 text-primary-container font-label-bold text-xs uppercase tracking-widest">Iconic</span>
+            <h4 class="font-headline-lg text-headline-lg mt-4">Classic Original</h4>
+          </div>
+          <img class="w-full h-80 object-contain mx-auto mt-auto" data-alt="A premium glass bottle of Cocola Classic, covered in fresh condensation droplets, set against a dark, dramatic background with subtle red lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCn1YzjLqjrY7H8eDikjqFHVJmXXco0uDsbqxoi7UZnHfi-_PtCMmXog1jIrd2o5GSZDjkK5h3iwR3bcvpxl8f8oMNt2UHyjEMbOeonbcScYLCHVmcXDMte91bFPRudhz8mcJl_BdgQ_V9s9saY4GAw2_WZcacCm2Y7dx_jAXji0Nn6okb5aBTKxnXRPWD2VI5tf9t1JD0Cq2PIk9nj9F8Xwl9qJtwqzmDOxbgb5AK7nNzOa05Hkr3VNQhLO9EPv7tbyx7Tbxj7cA">
+          <div class="p-8 pt-0">
+            <button class="w-full py-4 glass-card rounded-xl font-label-bold uppercase tracking-wider hover:bg-primary-container hover:text-white transition-all">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Variant 2 -->
+      <div class="product-hover relative group scroll-reveal" style="transition-delay: 150ms;">
+        <div class="bg-surface-container-high rounded-[40px] p-8 pb-0 overflow-hidden flex flex-col h-full border border-white/5 group-hover:border-primary-container/30 transition-all">
+          <div class="mb-8">
+            <span class="px-4 py-1 rounded-full bg-surface-variant text-on-surface font-label-bold text-xs uppercase tracking-widest">Zero Sugar</span>
+            <h4 class="font-headline-lg text-headline-lg mt-4">Coke Zero</h4>
+          </div>
+          <img class="w-full h-80 object-contain mx-auto mt-auto" data-alt="A sleek black edition glass bottle of Cocola Zero, featuring silver accents and minimal label, perfectly lit with cool white light against a dark obsidian background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnS6y4m3u6mqWsnc-s1fQQPq2R2I7LbFfwBtp9VuP39JaYmLOTKO7pX2CaTC-TY-BQ98ZRdryMnEkBHOyJtE0QC-q_86NY7K0E6BLpOmAgZWPoOHwnYLHWa2Pf0dRVlPiPr6SeWAxm9o8SkOZ8pmuikmiW_dXtvzRLoaFzNN6fMRE_zcG6iTToquSfT8XLWazBwLATST6oGssn-Gya2rH0YEzCU9i8siOCtJqrQiN2Xy4KDPVRMIg3_s_01ewgozXuYvUvL-cdG6c">
+          <div class="p-8 pt-0">
+            <button class="w-full py-4 glass-card rounded-xl font-label-bold uppercase tracking-wider hover:bg-primary-container hover:text-white transition-all">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Variant 3 -->
+      <div class="product-hover relative group scroll-reveal" style="transition-delay: 300ms;">
+        <div class="bg-surface-container-high rounded-[40px] p-8 pb-0 overflow-hidden flex flex-col h-full border border-white/5 group-hover:border-primary-container/30 transition-all">
+          <div class="mb-8">
+            <span class="px-4 py-1 rounded-full bg-tertiary-container/20 text-tertiary-fixed font-label-bold text-xs uppercase tracking-widest">Limited</span>
+            <h4 class="font-headline-lg text-headline-lg mt-4">Cherry Twist</h4>
+          </div>
+          <img class="w-full h-80 object-contain mx-auto mt-auto" data-alt="A vibrant deep red glass bottle of Cocola Cherry, surrounded by frozen dark cherries and icy condensation, dramatic studio lighting with a crimson pulse." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_Fz5JWdZ-6kJHkU20vbVpC0pQLzm5ZW4V6i6c-7o7l_Hdv03oOIRMZpAaChL92gPZnIYIMOx-Rw33GwDCWTGyTX7GylXE0mvzDOl-XhKs_sskXoD5VD8PwWp8GPv5DntXRNiGkQG7lutdA6myiHlRuHFw4Fvlmmlwow-15bo8aK3Akwo-SXZ1o4btypIHPNLfL6UHCnN6En-XH_iBHqhoHEwuXUk_qK6VDIPY5zXFHPdG0mKVhMncqa4kItV5bXEFSSVil7UZB6Q">
+          <div class="p-8 pt-0">
+            <button class="w-full py-4 glass-card rounded-xl font-label-bold uppercase tracking-wider hover:bg-primary-container hover:text-white transition-all">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where to Buy -->
+  <section class="py-section-gap px-gutter bg-surface-container-low overflow-hidden" id="locator">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+      <div class="lg:col-span-5 scroll-reveal">
+        <h2 class="font-display-md text-display-md mb-6">Find Your Nearest Fix</h2>
+        <p class="text-on-surface-variant font-body-lg mb-10">Coke is available at premium retailers and lifestyle stores globally. Use our locator to find the closest bottle to you right now.</p>
+        <div class="space-y-4">
+          <div class="relative">
+            <input class="w-full bg-surface-dim border-white/10 rounded-2xl py-5 px-6 font-body-md text-white focus:ring-primary-container focus:border-primary-container transition-all" placeholder="Enter Zip Code or City" type="text">
+            <button class="absolute right-3 top-3 bg-primary-container p-3 rounded-xl"><span class="material-symbols-outlined text-white" data-icon="search">search</span></button>
+          </div>
+          <div class="flex gap-4">
+            <button class="flex-1 glass-card py-4 rounded-2xl font-label-bold hover:bg-white/5 transition-all flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined" data-icon="location_on">location_on</span> Current Location
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-7 relative scroll-reveal">
+        <div class="aspect-video glass-card rounded-[40px] overflow-hidden border border-white/10">
+          <div class="w-full h-full grayscale hover:grayscale-0 transition-all duration-700 opacity-60">
+            <div class="w-full h-full" data-alt="A stylized minimalist digital map showing a city grid layout in dark mode, with pulsating red markers indicating premium store locations. High-tech UI elements overlaying the map." data-location="New York City" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB1zt9pyoX1FhyroiqjpoTyuVRGz7PPL61_iYr16FyzzlyVERjq4nWOdoV9KmDIovkF-gzbp0Ehh26r9mXSRFyksPSOkq_73HoG8UDUpZzxhMKaBniudP3Y209smVMsGiLkJ6qOVdnIcinhWHNPVai4OnJLn0lhRdCz4WIAwGtIY9nNWdTlAbk8_nRqnkvAIZdYfqtDslOtAoIZ-lxgE3uq3BPDOaUmXuIIY9hReRwhqmued1UNwO-3IrIo0cTHTLqi7ZrTAGgDyQg')"></div>
+          </div>
+          <!-- Floating Indicator -->
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+            <div class="w-8 h-8 bg-primary-container rounded-full crimson-glow animate-ping absolute"></div>
+            <div class="w-8 h-8 bg-primary-container rounded-full crimson-glow relative"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="w-full py-section-gap px-gutter flex flex-col md:flex-row justify-between items-center gap-base bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-white/5">
+    <div class="flex flex-col items-center md:items-start">
+      <div class="font-display-md text-display-md text-primary-container mb-4">COKE</div>
+      <p class="font-body-md text-body-md text-on-surface-variant max-w-xs text-center md:text-left">Fueling the bold, the restless, and the refined since 1924.</p>
+    </div>
+    <div class="flex flex-wrap justify-center gap-8 my-10 md:my-0">
+      <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 opacity-80 hover:opacity-100" href="#locator">Where to Buy</a>
+      <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 opacity-80 hover:opacity-100" href="#">Contact Us</a>
+      <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+      <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200 opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+    </div>
+    <div class="text-on-surface-variant text-sm opacity-60">© 2024 Coke Soft Drinks. All Rights Reserved.</div>
+  </footer>
+
+  <!-- App Logic script -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# System & IDE files
+.gemini/
+.antigravity/
+.vscode/
+*.log
+Thumbs.db
+.DS_Store
